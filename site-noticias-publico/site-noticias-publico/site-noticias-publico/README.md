@@ -11,6 +11,18 @@ jogados na Steam, notícias, promoções em reais, jogos grátis e bot de
 perguntas — com busca, filtros, ordenação, gráficos de jogadores, API
 pública em JSON, carregamento rápido, mobile e SEO para o Google.
 
+
+## Novidades da v4 (2026-12-05, local — ainda não publicada)
+
+- Next.js 14.2.18 → **14.2.35** (último patch 14.2.x, corrige a vulnerabilidade avisada no build).
+- Skeletons de carregamento em todas as rotas (`app/loading.tsx`, `ranking`, `promocoes`, `gratis`, `noticias`, `jogo/[slug]`) + estados vazios explicativos em ranking/promoções/grátis/notícias/tendências, com o que fazer.
+- Faixa AO VIVO mais clara: "atualizado agora mesmo" nos primeiros segundos, depois "há Xs" / "há Xm", e "atualizando…" no ranking durante o refresh de 60 s.
+- Nova seção em `/ranking`: **"🚀 Jogos em alta no Top 100"** — só os jogos que realmente subiram na semana (last_week_rank − rank > 0), com selo de subida.
+- Nova seção em `/jogo/[slug]`: **"⚔️ Comparação com o nº 1"** — posição, jogadores agora, pico de hoje e preço do jogo vs. o #1, com % do nº 1.
+- SEO: JSON-LD BreadcrumbList em `/ranking`, Open Graph/Twitter no ranking, descrição da home ampliada.
+- Imagens: só o `GameImage` renderiza `<img>` em todo o projeto; o fallback (capsule → header → letra do jogo) continua intacto. `vercel.json` cron diário `0 12 * * *` inalterado.
+- Build: 16/16 páginas, JS inicial da home 92,2 kB (< 95 kB).
+
 ## Melhorias da v2 pública sobre a privada v3
 
 Tudo o que a privada tem, **mais**:
