@@ -4,6 +4,7 @@ import { getRanking } from "@/lib/steam";
 import GameChart from "@/components/GameChart";
 import PlayerChart from "@/components/PlayerChart";
 import ChatBot from "@/components/ChatBot";
+import GameImage from "@/components/GameImage";
 
 export const revalidate = 60;
 export const dynamic = "force-dynamic";
@@ -53,7 +54,7 @@ export default async function GamePage({ params }: { params: { slug: string } })
         <section>
           <div className="card hero-1">
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={game.image} alt={game.name} width={616} height={353} />
+            <GameImage src={game.image} alt={game.name} loading="eager" />
             <div>
               <p>
                 <a href={game.url} target="_blank" rel="noreferrer">Ver na Steam →</a>
