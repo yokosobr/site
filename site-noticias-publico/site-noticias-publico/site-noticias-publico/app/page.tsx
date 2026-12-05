@@ -81,7 +81,7 @@ export default async function Home() {
           <section aria-label="Jogo número 1">
             <div className="card hero-1">
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <GameImage src={top1.image} alt={top1.name} loading="eager" />
+              <GameImage src={top1.image} alt={top1.name} loading="eager" headerUrl={top1.headerUrl} />
               <div>
                 <span className="rank1">🥇 Nº 1 agora</span>
                 <h2><a href={`/jogo/${top1.slug}`}>{top1.name}</a></h2>
