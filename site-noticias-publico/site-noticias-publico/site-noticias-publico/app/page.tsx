@@ -3,6 +3,7 @@ import { getFeatured, getFreeGames, getPromotions, getRanking, getTrending } fro
 import { getNews } from "@/lib/news";
 import GameSearch from "@/components/GameSearch";
 import PlayerChart from "@/components/PlayerChart";
+import GameImage from "@/components/GameImage";
 import ChatBot from "@/components/ChatBot";
 import LiveStrip from "@/components/LiveStrip";
 import { FeaturedGrid, FreeGrid, NewsGrid, PromoGrid, TrendingGrid } from "@/components/Sections";
@@ -80,7 +81,7 @@ export default async function Home() {
           <section aria-label="Jogo número 1">
             <div className="card hero-1">
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={top1.image} alt={top1.name} width={616} height={353} />
+              <GameImage src={top1.image} alt={top1.name} loading="eager" />
               <div>
                 <span className="rank1">🥇 Nº 1 agora</span>
                 <h2><a href={`/jogo/${top1.slug}`}>{top1.name}</a></h2>

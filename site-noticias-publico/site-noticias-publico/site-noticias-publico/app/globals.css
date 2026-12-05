@@ -201,3 +201,15 @@ footer code { color: var(--text); }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
 }
+
+.game-image-fallback {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #121826, #0b2a3a);
+  color: #22d3ee;
+  font-size: 4rem;
+  font-weight: 800;
+  width: 100%;
+}
+.game-image-fallback span { line-height: 1; }
