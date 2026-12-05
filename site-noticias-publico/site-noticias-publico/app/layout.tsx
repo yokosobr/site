@@ -42,7 +42,7 @@ export const metadata: Metadata = {
     siteName: "Site de Notícias",
     images: [
       {
-        url: "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/730/capsule_460x215.jpg",
+        url: "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/730/capsule_616x353.jpg",
         width: 460,
         height: 215,
         alt: "Counter-Strike 2 — jogo mais jogado na Steam",
@@ -53,7 +53,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Site de Notícias — Jogos mais jogados na Steam",
     description: "Ranking ao vivo da Steam, promoções em reais, jogos grátis e notícias de games.",
-    images: ["https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/730/capsule_460x215.jpg"],
+    images: ["https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/730/capsule_616x353.jpg"],
   },
   robots: { index: true, follow: true },
 };
