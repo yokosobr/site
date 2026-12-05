@@ -17,7 +17,7 @@ export const dynamic = "force-dynamic";
 export const metadata: Metadata = {
   title: "GameRank Brasil — Jogos mais jogados na Steam",
   description:
-    "Ranking ao vivo dos jogos mais jogados na Steam, notícias de IGN Brasil e PC Gamer, promoções em reais e jogos grátis.",
+    "Ranking ao vivo dos 100 jogos mais jogados na Steam, com jogadores agora, pico de hoje e preço em reais; notícias de IGN Brasil e PC Gamer, promoções em reais e jogos grátis. Dados da API oficial da Steam, atualizados a cada minuto.",
 };
 
 const SITE_URL = process.env.SITE_URL || process.env.NEXT_PUBLIC_SITE_URL || "https://site-noticias-publico.vercel.app";
