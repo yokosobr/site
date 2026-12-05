@@ -1,5 +1,6 @@
 "use client";
 
+import GameImage from "./GameImage";
 import { useEffect, useMemo, useState } from "react";
 import type { RankedGame } from "@/lib/types";
 import Sparkline from "./Sparkline";
@@ -101,7 +102,7 @@ export default function GameSearch({ games, updatedAt }: { games: RankedGame[]; 
           <li key={g.appid} className={g.rank === 1 ? "top1" : ""}>
             <span className="rank num">#{g.rank}</span>
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={g.image} alt="" width={92} height={43} loading="lazy" />
+            <GameImage src={g.image} alt={g.name} width={92} height={43} />
             <span className="game-name">
               <a href={`/jogo/${g.slug}`}>{g.name}</a>
               {(g.price?.discount_pct ?? 0) > 0 && <em className="tag">-{g.price?.discount_pct}%</em>}

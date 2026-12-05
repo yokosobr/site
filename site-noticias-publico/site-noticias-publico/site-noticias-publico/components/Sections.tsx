@@ -1,4 +1,5 @@
 import type { NewsItem, Promotion, RankedGame } from "@/lib/types";
+import GameImage from "./GameImage";
 
 export function storeLinks(name: string) {
   const q = encodeURIComponent(name);
@@ -17,8 +18,7 @@ export function TrendingGrid({ games }: { games: RankedGame[] }) {
         const movement = (g.players.last_week_rank ?? g.rank) - g.rank;
         return (
           <article key={g.appid} className="card game-card">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={g.image} alt={g.name} width={616} height={353} loading="lazy" />
+            <GameImage src={g.image} alt={g.name} />
             <div className="body">
               <h3>
                 <a href={`/jogo/${g.slug}`}>{g.name}</a>
@@ -49,8 +49,7 @@ export function FeaturedGrid({ promos }: { promos: Promotion[] }) {
     <div className="grid">
       {promos.map((p) => (
         <article key={p.appid} className="card game-card">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={p.image} alt={p.name} width={616} height={353} loading="lazy" />
+          <GameImage src={p.image} alt={p.name} />
           <div className="body">
             <h3>
               <a href={p.url} target="_blank" rel="noreferrer">{p.name}</a>
@@ -86,7 +85,7 @@ export function PromoGrid({ promos }: { promos: Promotion[] }) {
         return (
           <article key={p.appid} className="card game-card">
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={p.image} alt={p.name} width={616} height={353} loading="lazy" />
+            <GameImage src={p.image} alt={p.name} />
             <div className="body">
               <h3>
                 <a href={p.url} target="_blank" rel="noreferrer">{p.name}</a>
@@ -120,7 +119,7 @@ export function FreeGrid({ games, emptyText }: { games: RankedGame[]; emptyText:
       {games.map((g) => (
         <article key={g.appid} className="card game-card">
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={g.image} alt={g.name} width={616} height={353} loading="lazy" />
+          <GameImage src={g.image} alt={g.name} />
           <div className="body">
             <h3>
               <a href={`/jogo/${g.slug}`}>{g.name}</a>
