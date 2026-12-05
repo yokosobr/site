@@ -1,5 +1,6 @@
 import type { NewsItem, Promotion, RankedGame } from "@/lib/types";
 import GameImage from "./GameImage";
+import { EmptyState } from "./Skeletons";
 
 export function storeLinks(name: string) {
   const q = encodeURIComponent(name);
@@ -11,7 +12,7 @@ export function storeLinks(name: string) {
 }
 
 export function TrendingGrid({ games }: { games: RankedGame[] }) {
-  if (games.length === 0) return <p className="muted">Sem dados de tendência no momento — recarregue a página.</p>;
+  if (games.length === 0) return <EmptyState icon="📈" title="Sem dados de tendência agora" text="A Steam não devolveu o ranking desta vez. Recarregue a página em alguns segundos." action={<a href="/ranking">Ver o ranking completo →</a>} />;
   return (
     <div className="grid">
       {games.map((g) => {
@@ -44,7 +45,7 @@ export function TrendingGrid({ games }: { games: RankedGame[] }) {
 }
 
 export function FeaturedGrid({ promos }: { promos: Promotion[] }) {
-  if (promos.length === 0) return <p className="muted">Sem destaques carregados no momento — recarregue a página.</p>;
+  if (promos.length === 0) return <EmptyState icon="🆕" title="Sem destaques agora" text="Não conseguimos carregar os lançamentos da Steam desta vez. Recarregue a página em alguns segundos." />;
   return (
     <div className="grid">
       {promos.map((p) => (
@@ -77,14 +78,13 @@ export function FeaturedGrid({ promos }: { promos: Promotion[] }) {
 }
 
 export function PromoGrid({ promos }: { promos: Promotion[] }) {
-  if (promos.length === 0) return <p className="muted">Sem promoções carregadas no momento — recarregue a página.</p>;
+  if (promos.length === 0) return <EmptyState icon="💸" title="Sem promoções agora" text="Não conseguimos carregar as promoções da Steam desta vez. Recarregue a página em alguns segundos." />;
   return (
     <div className="grid">
       {promos.map((p) => {
         const links = storeLinks(p.name);
         return (
           <article key={p.appid} className="card game-card">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
             <GameImage src={p.image} alt={p.name} />
             <div className="body">
               <h3>
@@ -113,12 +113,11 @@ export function PromoGrid({ promos }: { promos: Promotion[] }) {
 }
 
 export function FreeGrid({ games, emptyText }: { games: RankedGame[]; emptyText: string }) {
-  if (games.length === 0) return <p className="muted">{emptyText}</p>;
+  if (games.length === 0) return <EmptyState icon="🆓" title="Nada por aqui agora" text={emptyText} />;
   return (
     <div className="grid">
       {games.map((g) => (
         <article key={g.appid} className="card game-card">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
           <GameImage src={g.image} alt={g.name} />
           <div className="body">
             <h3>
@@ -135,7 +134,7 @@ export function FreeGrid({ games, emptyText }: { games: RankedGame[]; emptyText:
 }
 
 export function NewsGrid({ news, hero = false }: { news: NewsItem[]; hero?: boolean }) {
-  if (news.length === 0) return <p className="muted">Notícias indisponíveis no momento — recarregue a página.</p>;
+  if (news.length === 0) return <EmptyState icon="📰" title="Notícias indisponíveis agora" text="Não conseguimos carregar as notícias da IGN Brasil e da PC Gamer desta vez. Recarregue a página em alguns segundos." />;
   const [first, ...rest] = news;
   return (
     <div>

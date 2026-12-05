@@ -26,7 +26,7 @@ export default function GameImage({
     return (
       <div
         className="game-image-fallback"
-        style={{ aspectRatio: `${width} / ${height}` }}
+        style={{ aspectRatio: `${width} / ${height}`, fontSize: width >= 300 ? "4rem" : "1.4rem" }}
         aria-label={alt}
       >
         <span>{alt.charAt(0).toUpperCase()}</span>

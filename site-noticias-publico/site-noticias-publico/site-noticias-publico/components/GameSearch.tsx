@@ -1,6 +1,7 @@
 "use client";
 
 import GameImage from "./GameImage";
+import { EmptyState } from "./Skeletons";
 import { useEffect, useMemo, useState } from "react";
 import type { RankedGame } from "@/lib/types";
 import Sparkline from "./Sparkline";
@@ -17,9 +18,11 @@ export default function GameSearch({ games, updatedAt }: { games: RankedGame[]; 
   const [sort, setSort] = useState<Sort>("agora");
   const [live, setLive] = useState<RankedGame[]>(games);
   const [updated, setUpdated] = useState(updatedAt);
+  const [refreshing, setRefreshing] = useState(false);
 
   useEffect(() => {
     const id = setInterval(async () => {
+      setRefreshing(true);
       try {
         const res = await fetch("/api/ranking?limit=100");
         const json = await res.json();
@@ -29,6 +32,8 @@ export default function GameSearch({ games, updatedAt }: { games: RankedGame[]; 
         }
       } catch {
         /* mantém os dados atuais */
+      } finally {
+        setRefreshing(false);
       }
     }, 60000);
     return () => clearInterval(id);
@@ -96,7 +101,11 @@ export default function GameSearch({ games, updatedAt }: { games: RankedGame[]; 
       </div>
       <p className="muted">
         {shown.length} jogo(s) · atualizado em {new Date(updated).toLocaleTimeString("pt-BR")} · ranking atualiza a cada 1 minuto.
+        {refreshing && <span className="refreshing"> · atualizando…</span>}
       </p>
+      {live.length === 0 ? (
+        <EmptyState icon="🏆" title="Ranking indisponível agora" text="A Steam não devolveu o ranking desta vez. Recarregue a página em alguns segundos." />
+      ) : (
       <ol className="ranking">
         {shown.map((g) => (
           <li key={g.appid} className={g.rank === 1 ? "top1" : ""}>
@@ -115,8 +124,11 @@ export default function GameSearch({ games, updatedAt }: { games: RankedGame[]; 
             <span className="price">{g.price?.formatted ?? ""}</span>
           </li>
         ))}
-        {shown.length === 0 && <li className="muted">Nenhum jogo encontrado com esse filtro.</li>}
+        {shown.length === 0 && (
+          <li className="muted">Nenhum jogo encontrado com esse filtro — tente outra busca ou limpe os filtros.</li>
+        )}
       </ol>
+      )}
     </div>
   );
 }
