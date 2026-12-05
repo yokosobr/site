@@ -19,7 +19,7 @@ export function TrendingGrid({ games }: { games: RankedGame[] }) {
         const movement = (g.players.last_week_rank ?? g.rank) - g.rank;
         return (
           <article key={g.appid} className="card game-card">
-            <GameImage src={g.image} alt={g.name} />
+            <GameImage src={g.image} alt={g.name} headerUrl={g.headerUrl} />
             <div className="body">
               <h3>
                 <a href={`/jogo/${g.slug}`}>{g.name}</a>
@@ -50,7 +50,7 @@ export function FeaturedGrid({ promos }: { promos: Promotion[] }) {
     <div className="grid">
       {promos.map((p) => (
         <article key={p.appid} className="card game-card">
-          <GameImage src={p.image} alt={p.name} />
+          <GameImage src={p.image} alt={p.name} headerUrl={p.headerUrl} />
           <div className="body">
             <h3>
               <a href={p.url} target="_blank" rel="noreferrer">{p.name}</a>
@@ -85,7 +85,7 @@ export function PromoGrid({ promos }: { promos: Promotion[] }) {
         const links = storeLinks(p.name);
         return (
           <article key={p.appid} className="card game-card">
-            <GameImage src={p.image} alt={p.name} />
+            <GameImage src={p.image} alt={p.name} headerUrl={p.headerUrl} />
             <div className="body">
               <h3>
                 <a href={p.url} target="_blank" rel="noreferrer">{p.name}</a>
@@ -118,7 +118,7 @@ export function FreeGrid({ games, emptyText }: { games: RankedGame[]; emptyText:
     <div className="grid">
       {games.map((g) => (
         <article key={g.appid} className="card game-card">
-          <GameImage src={g.image} alt={g.name} />
+          <GameImage src={g.image} alt={g.name} headerUrl={g.headerUrl} />
           <div className="body">
             <h3>
               <a href={`/jogo/${g.slug}`}>{g.name}</a>

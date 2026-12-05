@@ -111,7 +111,7 @@ export default function GameSearch({ games, updatedAt }: { games: RankedGame[]; 
           <li key={g.appid} className={g.rank === 1 ? "top1" : ""}>
             <span className="rank num">#{g.rank}</span>
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <GameImage src={g.image} alt={g.name} width={92} height={43} />
+            <GameImage src={g.image} alt={g.name} width={92} height={43} headerUrl={g.headerUrl} />
             <span className="game-name">
               <a href={`/jogo/${g.slug}`}>{g.name}</a>
               {(g.price?.discount_pct ?? 0) > 0 && <em className="tag">-{g.price?.discount_pct}%</em>}
