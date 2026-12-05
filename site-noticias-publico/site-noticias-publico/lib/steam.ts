@@ -84,7 +84,7 @@ async function fetchJson<T>(url: string, timeoutMs = 10000): Promise<T | null> {
 }
 
 export function capsuleImage(appid: number): string {
-  return `https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/${appid}/capsule_460x215.jpg`;
+  return `https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/${appid}/capsule_616x353.jpg`;
 }
 
 export function storeUrl(appid: number): string {
