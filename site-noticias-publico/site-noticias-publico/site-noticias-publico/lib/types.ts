@@ -9,6 +9,8 @@ export interface RankedGame {
   players: { current: number; peak_24h: number; last_week_rank: number | null };
   price: { cents: number | null; formatted: string | null; initial_cents: number | null; discount_pct: number } | null;
   is_free: boolean;
+  /** Hashed header_image from appdetails (only image that exists for some games). */
+  headerUrl?: string | null;
   // Legacy flat fields kept for the UI components built earlier.
   peak: number;
   priceText: string | null;
@@ -26,6 +28,8 @@ export interface Promotion {
   url: string;
   price: { cents: number | null; formatted: string | null; initial_cents: number | null; discount_pct: number };
   is_free: boolean;
+  /** Hashed header_image from appdetails (only image that exists for some games). */
+  headerUrl?: string | null;
 }
 
 export interface NewsItem {

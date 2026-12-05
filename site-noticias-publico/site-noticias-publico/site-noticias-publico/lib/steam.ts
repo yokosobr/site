@@ -104,6 +104,12 @@ interface AppDetailsEntry {
   data?: {
     name?: string;
     is_free?: boolean;
+    // Hashed store image, e.g. .../apps/<appid>/<hash>/header.jpg?t=...
+    // This is the ONLY image that exists for some games (verified 2026-12-05:
+    // capsule_616x353.jpg, header.jpg and capsule_231x87.jpg all 404 for
+    // 007 First Light, Resident Evil Requiem, PRAGMATA, Dirt Town, ROB RUN,
+    // Phantom Blade Zero, AION 2 — but their header_image returns 200).
+    header_image?: string;
     price_overview?: {
       currency?: string;
       initial?: number;
@@ -177,6 +183,7 @@ function toGame(r: ChartRank, d: AppDetailsEntry | undefined, players: number): 
     name,
     slug: slugify(name, r.appid),
     image: capsuleImage(r.appid),
+    headerUrl: data?.header_image ?? null,
     url: storeUrl(r.appid),
     players: { current: players, peak_24h: r.peak_in_game, last_week_rank: typeof r.last_week_rank === "number" ? r.last_week_rank : null },
     price,
@@ -249,7 +256,19 @@ export async function getPromotions(limit = 10, minDiscount = 0): Promise<{ prom
         discount_pct: item.discount_percent,
       },
       is_free: false,
+      headerUrl: null,
     });
+  }
+  // Hydrate hashed header_image for specials (ranking-filled rows already
+  // carry it). Promotions are cached 15 min, so this runs rarely.
+  {
+    const need = out.filter((pr) => !pr.headerUrl).map((pr) => pr.appid);
+    if (need.length > 0) {
+      const details = await getAppDetails(need);
+      for (const pr of out) {
+        if (!pr.headerUrl) pr.headerUrl = details.get(pr.appid)?.data?.header_image ?? null;
+      }
+    }
   }
   if (out.length < limit) {
     const { games } = await getRanking(100);
@@ -262,6 +281,7 @@ export async function getPromotions(limit = 10, minDiscount = 0): Promise<{ prom
         name: g.name,
         slug: g.slug,
         image: g.image,
+        headerUrl: g.headerUrl ?? null,
         url: g.url,
         price: g.price ?? { cents: null, formatted: null, initial_cents: null, discount_pct: 0 },
         is_free: g.is_free,
@@ -324,6 +344,7 @@ function toPromotion(item: FeaturedItem): Promotion {
     name: item.name,
     slug: slugify(item.name, item.id),
     image: capsuleImage(item.id),
+    headerUrl: null,
     url: storeUrl(item.id),
     price: {
       cents: item.final_price ?? null,
@@ -359,6 +380,12 @@ export async function getFeatured(limit = 8): Promise<{ featured: Promotion[]; s
     if (seen.has(item.id)) continue;
     seen.add(item.id);
     out.push(toPromotion(item));
+  }
+  // Hydrate hashed header_image (featured feed has no image URL of its own).
+  // Cached 15 min, so this runs rarely.
+  if (out.length > 0) {
+    const details = await getAppDetails(out.map((pr) => pr.appid));
+    for (const pr of out) pr.headerUrl = details.get(pr.appid)?.data?.header_image ?? null;
   }
   if (out.length > 0) cacheSet("featured", out);
   else if (cached) return { featured: cached.value.slice(0, limit), stale: true };
