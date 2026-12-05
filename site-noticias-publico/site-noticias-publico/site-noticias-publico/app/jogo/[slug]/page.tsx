@@ -58,7 +58,7 @@ export default async function GamePage({ params }: { params: { slug: string } })
         <section>
           <div className="card hero-1">
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <GameImage src={game.image} alt={game.name} loading="eager" />
+            <GameImage src={game.image} alt={game.name} loading="eager" headerUrl={game.headerUrl} />
             <div>
               <p>
                 <a href={game.url} target="_blank" rel="noreferrer">Ver na Steam →</a>
